@@ -20,7 +20,7 @@ const WORKSHEETS=[
 {id:"tgtlib",name:"TGTLIB 30110412",people:[{id:"t1",name:"Pooja Menon",hindi:"पूजा मेनन",designation:"TGT (Library)",school:"KV Sample I",code:"DEMO-TL-001",joining:2017}]},
 {id:"mumbai",name:"PRTM MUMBAI",people:[{id:"m1",name:"Sana Khan",hindi:"सना खान",designation:"PRT (Music)",school:"KV Sample J",code:"DEMO-MU-001",joining:2015},{id:"m2",name:"Vivek Rao",hindi:"विवेक राव",designation:"PRT (Music)",school:"KV Sample K",code:"DEMO-MU-002",joining:2021}]},
 {id:"ae",name:"TGT AE 23-27 Nov.",people:[{id:"a1",name:"Farhan Ali",hindi:"फरहान अली",designation:"TGT (Art Education)",school:"KV Sample L",code:"DEMO-AE-001",joining:2010}]},
-{id:"ahmedabad",name:"Ahmedabad Region",people:[{id:"ah1",name:"Aditi Sharma",hindi:"अदिति शर्मा",designation:"PRT (Music)",school:"KV Sample M",code:"DEMO-AH-001",joining:2016},{id:"ah2",name:"Rohan Mehta",hindi:"रोहन मेhta",designation:"PRT (Music)",school:"KV Sample N",code:"DEMO-AH-002",joining:2019}]}
+{id:"ahmedabad",name:"Ahmedabad Region",people:[{id:"ah1",name:"Aditi Sharma",hindi:"अदिति शर्मा",designation:"PRT (Music)",school:"KV Sample M",code:"DEMO-AH-001",joining:2016},{id:"ah2",name:"Rohan Mehta",hindi:"रोहन मेहता",designation:"PRT (Music)",school:"KV Sample N",code:"DEMO-AH-002",joining:2019}]}
 ];
 const KEY="ziet-petai-participants-demo-v1";let active=WORKSHEETS[0],editing=null,verified=false,changes={};try{changes=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){changes={}}const $=id=>document.getElementById(id);
 function people(){return active.people.map(p=>({...p,...(changes[p.id]||{})}))}
