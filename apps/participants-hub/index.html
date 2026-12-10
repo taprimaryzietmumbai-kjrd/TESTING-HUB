@@ -37,7 +37,7 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function tabs(){ $("worksheetTabs").innerHTML=WORKSHEETS.map(s=>'<button type="button" class="tab" role="tab" aria-selected="'+(s.id===active.id)+'" data-sheet="'+esc(s.id)+'">'+esc(s.name)+'</button>').join("")}
 function updateSocialSummary(){
  const counts={sc:{male:0,female:0},st:{male:0,female:0},obc:{male:0,female:0},gen:{male:0,female:0},pwd:{male:0,female:0}};let male=0,female=0;
- const category=value=>{const c=String(value||"").trim().toUpperCase().replace(/[.\\s_-]+/g,"");if(["GENPH","GENERALPH","URPH"].includes(c))return"pwd";if(c==="SC")return"sc";if(c==="ST")return"st";if(c==="OBC")return"obc";if(["GEN","GENERAL","UR"].includes(c))return"gen";return""};
+ const category=value=>{const c=String(value||"").trim().toUpperCase().replace(/[.\s_-]+/g,"");if(["GENPH","GENERALPH","URPH"].includes(c))return"pwd";if(c==="SC")return"sc";if(c==="ST")return"st";if(c==="OBC")return"obc";if(["GEN","GENERAL","UR"].includes(c))return"gen";return""};
  people().forEach(p=>{const g=String(p.gender||"").trim().toLowerCase();const sex=["male","m","पुरुष"].includes(g)?"male":["female","f","महिला","स्त्री"].includes(g)?"female":"";const cat=category(p.category);if(!sex||!cat)return;counts[cat][sex]++;if(sex==="male")male++;else female++});
  ["sc","st","obc","gen","pwd"].forEach(k=>{const m=counts[k].male,f=counts[k].female;$(k+"Male").textContent=m;$(k+"Female").textContent=f;$(k+"Total").textContent=m+f});
  $("allMale").textContent=male;$("allFemale").textContent=female;$("allTotal").textContent=male+female;
